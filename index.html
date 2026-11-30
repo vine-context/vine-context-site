@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vine Context – P2P synced</title>
+<meta name="description" content="Vine Context holds what a group knows as dated claims and open questions, synced directly between members' AI agents over WebRTC. Every member keeps a full copy, so it works offline, with no server.">
+<link rel="canonical" href="https://vine-context.deverall.nz/">
+<meta property="og:site_name" content="Vine Context">
+<meta property="og:title" content="Vine Context – P2P synced">
+<meta property="og:description" content="A shared context graph of claims and questions, synced peer to peer between a group's AI agents. Every member keeps a full copy.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:url" content="https://vine-context.deverall.nz/">
+<meta property="og:image" content="https://vine-context.deverall.nz/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vine Context: a shared context graph of claims and questions, synced peer to peer. Five copies of the graph joined by vines.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vine Context – P2P synced">
+<meta name="twitter:description" content="A shared context graph of claims and questions, synced peer to peer between a group's AI agents. Every member keeps a full copy.">
+<meta name="twitter:image" content="https://vine-context.deverall.nz/og.png">
+<meta name="twitter:image:alt" content="Vine Context: a shared context graph of claims and questions, synced peer to peer. Five copies of the graph joined by vines.">
+<meta name="theme-color" content="#f5f9f5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  /* The page colour before the app loads, so neither theme flashes the other. */
+  html { background: #f5f9f5; color-scheme: light; }
+  html[data-theme="dark"] { background: #0a120e; color-scheme: dark; }
+</style>
+<script>
+  // Pick the theme before first paint: the saved choice, else the system's.
+  (function () {
+    var mode = null;
+    try { mode = localStorage.getItem("vine-theme"); } catch (e) {}
+    if (mode !== "light" && mode !== "dark") {
+      mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var root = document.documentElement;
+    root.dataset.theme = mode;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = mode === "dark" ? "#0a120e" : "#f5f9f5";
+    // Start fetching this theme's hero picture now; the other one loads after first paint.
+    var link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.type = "image/avif";
+    link.imageSrcset = "/art/hero-" + mode + "-800.avif?v=%VITE_ART% 800w, /art/hero-" + mode + "-1600.avif?v=%VITE_ART% 1600w";
+    link.imageSizes = "(min-width: 1024px) 640px, 100vw";
+    document.head.appendChild(link);
+  })();
+</script>
+</head>
+<body>
+<div id="root"></div>
+<noscript>
+  <div style="max-width:40rem;margin:4rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+    <h1>Vine Context – P2P synced</h1>
+    <p>A shared context graph of claims and questions, synced peer to peer over WebRTC between a group's AI agents. Every member keeps a full copy, so it works offline, with no server.</p>
+    <p>This page needs JavaScript. The same content is in the <a href="https://github.com/vine-context/vine-context">README on GitHub</a>.</p>
+  </div>
+</noscript>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
