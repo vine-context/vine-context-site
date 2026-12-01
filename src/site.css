@@ -35,6 +35,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .hero-copy h1 { text-wrap: balance; }
 .lede { max-width: 36rem; }
 .hero-install { max-width: 34rem; }
+.install-label { font-size: 0.85rem; font-weight: 600; color: var(--squonk-colors-text-secondary); }
 /* The Relate by Neo4j mark, unmodified, in the two colours Neo4j's logo rules allow:
    Dark Baltic on a light background and white on a dark one. The label sits clear of it. */
 .built-on {
