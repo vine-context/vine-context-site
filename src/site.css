@@ -35,14 +35,18 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .hero-copy h1 { text-wrap: balance; }
 .lede { max-width: 36rem; }
 .hero-install { max-width: 34rem; }
+/* The Relate by Neo4j mark, unmodified, in the two colours Neo4j's logo rules allow:
+   Dark Baltic on a light background and white on a dark one. The label sits clear of it. */
 .built-on {
-  display: inline-flex; align-items: center; gap: 0.6rem; align-self: flex-start;
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; align-self: flex-start;
   color: var(--squonk-colors-text-secondary); text-decoration: none;
   border-radius: var(--squonk-borders-radius-sm);
 }
-.built-on:hover { color: var(--squonk-colors-text-primary); }
 .built-on-label { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.01em; }
-.relate-mark { height: 1.5rem; width: auto; flex: none; }
+.relate-mark { height: 1.75rem; width: auto; flex: none; color: #014063; }
+:root[data-theme="dark"] .relate-mark { color: #fff; }
+/* In one column the picture comes before the copy. */
+@media (max-width: 1023px) { .hero-art { order: -1; } }
 @media (min-width: 1024px) {
   .hero-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--squonk-spacing-md); }
   .hero-art { width: 126%; margin-inline: -6% -20%; }

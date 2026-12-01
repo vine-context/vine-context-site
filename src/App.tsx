@@ -628,7 +628,8 @@ function SiteFooter() {
         </Text>
         <Text tone="muted">
           Apache-2.0. Relate is a Neo4j Labs project, also under Apache-2.0. This project is not affiliated with
-          or endorsed by Neo4j.
+          or endorsed by Neo4j. Neo4j® and Relate are trademarks or registered trademarks of Neo4j, Inc. or its
+          subsidiaries in the United States and/or other countries.
         </Text>
       </VStack>
       </Container>
