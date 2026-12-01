@@ -29,6 +29,7 @@ import { useMode } from "./theme";
 
 const REPO = "https://github.com/vine-context/vine-context";
 const DOCS = `${REPO}/blob/main/docs`;
+const APP = "https://app.vine-context.org/";
 const INSTALL = "curl -fsSL https://github.com/vine-context/vine-context/releases/latest/download/install.sh | sh";
 
 const NAV = [
@@ -132,6 +133,7 @@ function Hero() {
           </VStack>
           <Cluster gap="sm">
             <Button as="a" href="#start" variant="primary">Get started</Button>
+            <Button as="a" href={APP} variant="secondary">Try it in your browser</Button>
             <Button as="a" href={REPO} variant="secondary">
               <HStack gap="xs" align="center" as="span"><GitHubIcon />Source on GitHub</HStack>
             </Button>
