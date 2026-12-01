@@ -22,6 +22,7 @@ import type { ReactNode } from "react";
 import { Brand } from "./components/Brand";
 import { CodeBlock } from "./components/CodeBlock";
 import { MeshDiagram, ModelDiagram } from "./components/Diagrams";
+import { RelateMark } from "./components/RelateMark";
 import { ThemedArt } from "./components/ThemedArt";
 import { Replay } from "./replay/Replay";
 import { useMode } from "./theme";
@@ -129,6 +130,10 @@ function Hero() {
               <HStack gap="xs" align="center" as="span"><GitHubIcon />Source on GitHub</HStack>
             </Button>
           </Cluster>
+          <a className="built-on" href="https://relatedb.ai/" aria-label="Built on Relate by Neo4j">
+            <span className="built-on-label" aria-hidden="true">Built on</span>
+            <RelateMark />
+          </a>
         </VStack>
         <ThemedArt
           name="hero"
