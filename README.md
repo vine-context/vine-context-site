@@ -1,6 +1,6 @@
 # Vine Context info site
 
-The site at [vine-context.deverall.nz](https://vine-context.deverall.nz/): what
+The site at [vine-context.org](https://vine-context.org/): what
 [Vine Context](https://github.com/vine-context/vine-context) is, an interactive replay of an example
 story, how it syncs peer to peer, and how to start.
 
@@ -16,7 +16,7 @@ npm run dev
 ```
 
 `npm run build` typechecks and writes `dist/`. Pushing to `main` builds it and deploys it to GitHub
-Pages (`.github/workflows/pages.yml`), served at the custom domain vine-context.deverall.nz.
+Pages (`.github/workflows/pages.yml`), served at the custom domain vine-context.org.
 
 ## @squonkstack/ui
 
