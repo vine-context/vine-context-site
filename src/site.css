@@ -35,6 +35,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .hero-copy h1 { text-wrap: balance; }
 .lede { max-width: 36rem; }
 .hero-install { max-width: 34rem; }
+.built-on {
+  display: inline-flex; align-items: center; gap: 0.6rem; align-self: flex-start;
+  color: var(--squonk-colors-text-secondary); text-decoration: none;
+  border-radius: var(--squonk-borders-radius-sm);
+}
+.built-on:hover { color: var(--squonk-colors-text-primary); }
+.built-on-label { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.01em; }
+.relate-mark { height: 1.5rem; width: auto; flex: none; }
 @media (min-width: 1024px) {
   .hero-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--squonk-spacing-md); }
   .hero-art { width: 126%; margin-inline: -6% -20%; }
