@@ -28,6 +28,7 @@ import { useMode } from "./theme";
 
 const REPO = "https://github.com/vine-context/vine-context";
 const DOCS = `${REPO}/blob/main/docs`;
+const INSTALL = "curl -fsSL https://github.com/vine-context/vine-context/releases/latest/download/install.sh | sh";
 
 const NAV = [
   ["#what", "What it is"],
@@ -114,11 +115,12 @@ function Hero() {
             </Text>
           </VStack>
           <VStack gap="sm" className="hero-install">
-            <CodeBlock>npx vine-context setup</CodeBlock>
+            <CodeBlock wrap>{INSTALL}</CodeBlock>
             <Text tone="muted">
-              One command sets up your machine and adds the plugin to Claude Code and Codex. Any other agent
-              that can start a local MCP server works too. Or look first, with no agent at all:{" "}
-              <Code>npx vine-context demo</Code>
+              On macOS or Linux, one command sets up your machine and adds the plugin to Claude Code and Codex.
+              It brings its own Node. On Windows, or anywhere with Node 20 or later:{" "}
+              <Code>npx vine-context setup</Code>. Any other agent that can start a local MCP server works too.
+              Or look first, with no agent at all: <Code>npx vine-context demo</Code>
             </Text>
           </VStack>
           <Cluster gap="sm">
@@ -413,13 +415,21 @@ function Start() {
           align="start"
           eyebrow="Install and try"
           headline="Get started"
-          sub="You need Node 20 or later, and an AI agent that can start a local MCP server. It is tested on macOS arm64 and, in CI, on Linux x64, macOS and Windows x64. The native parts ship as prebuilt binaries, so there is nothing to compile."
+          sub="You need an AI agent that can start a local MCP server. It is tested on macOS arm64 and, in CI, on Linux x64, macOS and Windows x64. The native parts ship as prebuilt binaries, so there is nothing to compile."
         />
         <ol className="steps">
           <Step n={1} title="Set it up">
+            <Text tone="secondary">
+              On macOS or Linux, run the installer. The machine needs neither Node nor npm, because the
+              bundle it downloads carries its own Node:
+            </Text>
+            <CodeBlock wrap>{INSTALL}</CodeBlock>
+            <Text tone="secondary">
+              On Windows, or anywhere with Node 20 or later:
+            </Text>
             <CodeBlock>npx vine-context setup</CodeBlock>
             <Text tone="secondary">
-              It installs the <Code>vine</Code> command, adds the plugin to Claude Code and Codex if it finds
+              Both run the same setup. It installs the <Code>vine</Code> command, adds the plugin to Claude Code and Codex if it finds
               them, confirms the name others will see, checks your machine and network, sets up a TURN relay
               only if the network needs one, and on macOS offers to keep your contexts syncing after a restart.
               It prints every command before it runs it. Run it again at any time: it only fixes what is missing

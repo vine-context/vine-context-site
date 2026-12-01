@@ -65,6 +65,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .code-block pre { margin: 0; overflow-x: auto; padding-inline-end: 3.25rem; }
 .code-copy { position: absolute; top: 50%; right: var(--squonk-spacing-xs); transform: translateY(-50%); }
 .code-block:has(pre:not(:only-child)) pre { white-space: pre; }
+/* The library sets white-space on the block itself, later in the cascade. */
+.code-block.code-block-wrap pre { white-space: pre-wrap !important; overflow-wrap: anywhere; }
 
 /* Numbered walk-through */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--squonk-spacing-xl); }

@@ -4,7 +4,8 @@ import { CheckIcon, CopyIcon } from "@squonkstack/ui/icon";
 import { IconButton } from "@squonkstack/ui/icon-button";
 import { useEffect, useState } from "react";
 
-export function CodeBlock({ children, copy = true, label = "Copy the command" }: { children: string; copy?: boolean; label?: string }) {
+// `wrap` breaks one long command over lines instead of scrolling it under the copy button.
+export function CodeBlock({ children, copy = true, wrap = false, label = "Copy the command" }: { children: string; copy?: boolean; wrap?: boolean; label?: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export function CodeBlock({ children, copy = true, label = "Copy the command" }:
   };
 
   return (
-    <div className="code-block">
+    <div className={wrap ? "code-block code-block-wrap" : "code-block"}>
       <Code block tabIndex={0}>{children}</Code>
       {copy ? (
         <div className="code-copy">
