@@ -115,13 +115,19 @@ function Hero() {
               there is no server in the middle.
             </Text>
           </VStack>
-          <VStack gap="sm" className="hero-install">
-            <CodeBlock wrap>{INSTALL}</CodeBlock>
+          <VStack gap="md" className="hero-install">
+            <VStack gap="xs">
+              <Text className="install-label">macOS or Linux</Text>
+              <CodeBlock wrap label="Copy the install command">{INSTALL}</CodeBlock>
+            </VStack>
+            <VStack gap="xs">
+              <Text className="install-label">Windows, or anywhere with Node 20 or later</Text>
+              <CodeBlock label="Copy the npx command">npx vine-context setup</CodeBlock>
+            </VStack>
             <Text tone="muted">
-              On macOS or Linux, one command sets up your machine and adds the plugin to Claude Code and Codex.
-              It brings its own Node. On Windows, or anywhere with Node 20 or later:{" "}
-              <Code>npx vine-context setup</Code>. Any other agent that can start a local MCP server works too.
-              Or look first, with no agent at all: <Code>npx vine-context demo</Code>
+              Both run the same setup: it prepares your machine and adds the plugin to Claude Code and Codex. The
+              installer brings its own Node. Any other agent that can start a local MCP server works too. Or look
+              first, with no agent at all: <Code>npx vine-context demo</Code>
             </Text>
           </VStack>
           <Cluster gap="sm">
