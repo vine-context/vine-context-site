@@ -7,8 +7,8 @@ import { useMode, type Mode } from "../theme";
 const VERSION = import.meta.env.VITE_ART ?? "1";
 const WIDTHS = [800, 1600];
 
-const srcSet = (name: string, mode: Mode, format: string) =>
-  WIDTHS.map((w) => `/art/${name}-${mode}-${w}.${format}?v=${VERSION} ${w}w`).join(", ");
+const srcSet = (name: string, mode: Mode, format: string, widths: number[]) =>
+  widths.map((w) => `/art/${name}-${mode}-${w}.${format}?v=${VERSION} ${w}w`).join(", ");
 
 interface ThemedArtProps {
   /** The picture's name in public/art, such as `hero`. */
@@ -20,9 +20,11 @@ interface ThemedArtProps {
   /** The `sizes` the browser picks a width with. */
   sizes: string;
   className?: string;
+  /** The widths the picture is published at, smallest first. A small picture (a card's) has its own. */
+  widths?: number[];
 }
 
-export function ThemedArt({ name, alt, width, height, sizes, className }: ThemedArtProps) {
+export function ThemedArt({ name, alt, width, height, sizes, className, widths = WIDTHS }: ThemedArtProps) {
   const { mode } = useMode();
   const [loaded, setLoaded] = useState<Mode[]>([mode]);
 
@@ -47,10 +49,10 @@ export function ThemedArt({ name, alt, width, height, sizes, className }: Themed
     <div className={`art ${className ?? ""}`} style={{ aspectRatio: `${width} / ${height}` }}>
       {loaded.map((m) => (
         <picture key={m} className="art-layer" data-active={m === mode} aria-hidden={m === mode ? undefined : true}>
-          <source type="image/avif" srcSet={srcSet(name, m, "avif")} sizes={sizes} />
-          <source type="image/webp" srcSet={srcSet(name, m, "webp")} sizes={sizes} />
+          <source type="image/avif" srcSet={srcSet(name, m, "avif", widths)} sizes={sizes} />
+          <source type="image/webp" srcSet={srcSet(name, m, "webp", widths)} sizes={sizes} />
           <img
-            src={`/art/${name}-${m}-1600.webp?v=${VERSION}`}
+            src={`/art/${name}-${m}-${widths[widths.length - 1]}.webp?v=${VERSION}`}
             alt={m === mode ? alt : ""}
             width={width}
             height={height}

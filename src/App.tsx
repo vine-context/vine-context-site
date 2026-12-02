@@ -9,7 +9,7 @@ import { Grid } from "@squonkstack/ui/grid";
 import { StickyHeader } from "@squonkstack/ui/header";
 import { Heading } from "@squonkstack/ui/heading";
 import { HStack } from "@squonkstack/ui/hstack";
-import { DarkModeIcon, GitHubIcon, GlobeIcon, LightModeIcon } from "@squonkstack/ui/icon";
+import { ChevronRightIcon, DarkModeIcon, GitHubIcon, GlobeIcon, LightModeIcon } from "@squonkstack/ui/icon";
 import { IconButton } from "@squonkstack/ui/icon-button";
 import { InteractiveCard } from "@squonkstack/ui/interactive-card";
 import { Link } from "@squonkstack/ui/link";
@@ -22,6 +22,7 @@ import type { ReactNode } from "react";
 import { Brand } from "./components/Brand";
 import { CodeBlock } from "./components/CodeBlock";
 import { MeshDiagram, ModelDiagram } from "./components/Diagrams";
+import { ClaudeMark, CodexMark, CopilotMark, McpMark } from "./components/AgentMarks";
 import { AppleMark, LinuxMark, WindowsMark } from "./components/PlatformMarks";
 import { RelateMark } from "./components/RelateMark";
 import { ThemedArt } from "./components/ThemedArt";
@@ -101,6 +102,30 @@ function SiteHeader() {
   );
 }
 
+/** The way into the browser app, at the top of the hero: a card with a picture of it, not another button. */
+function AppPlug() {
+  return (
+    <a className="app-plug" href={APP}>
+      <ThemedArt
+        name="app"
+        className="app-plug-art"
+        alt=""
+        width={800}
+        height={520}
+        widths={[400, 800]}
+        sizes="8rem"
+      />
+      <span className="app-plug-text">
+        <span className="app-plug-eyebrow">Browser App</span>
+        <span className="app-plug-title">
+          Try it in the Browser App <ChevronRightIcon className="app-plug-caret" />
+        </span>
+        <span className="app-plug-sub">Nothing to install. Chat with a shared context right in this tab.</span>
+      </span>
+    </a>
+  );
+}
+
 function Hero() {
   return (
     <Section register="large" id="top" className="hero">
@@ -134,7 +159,6 @@ function Hero() {
           </VStack>
           <Cluster gap="sm">
             <Button as="a" href="#start" variant="primary">Get started</Button>
-            <Button as="a" href={APP} variant="secondary">Try it in your browser</Button>
             <Button as="a" href={REPO} variant="secondary">
               <HStack gap="xs" align="center" as="span"><GitHubIcon />Source on GitHub</HStack>
             </Button>
@@ -144,7 +168,9 @@ function Hero() {
             <RelateMark />
           </a>
         </VStack>
-        <ThemedArt
+        <div className="hero-side">
+          <AppPlug />
+          <ThemedArt
           name="hero"
           className="hero-art"
           alt="Five members’ copies of the same small graph of claims and questions, each joined directly to every other by a vine tendril, with no hub."
@@ -152,6 +178,7 @@ function Hero() {
           height={1024}
           sizes="(min-width: 1024px) 640px, 100vw"
         />
+        </div>
       </div>
       <dl className="facts">
         <div>
@@ -165,7 +192,17 @@ function Hero() {
             </ul>
           </dd>
         </div>
-        <div><dt>Needs</dt><dd>No account, API key or server</dd></div>
+        <div>
+          <dt>Works with</dt>
+          <dd>
+            <ul className="platforms">
+              <li><ClaudeMark />Claude Code</li>
+              <li><CodexMark />Codex</li>
+              <li><CopilotMark />GitHub Copilot</li>
+              <li><Link href={`${DOCS}/GUIDE.md#other-mcp-agents`}><McpMark />MCP</Link></li>
+            </ul>
+          </dd>
+        </div>
         <div><dt>Built on</dt><dd><Link href="https://relatedb.ai/">Relate</Link>, an embedded graph database</dd></div>
         <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
       </dl>
