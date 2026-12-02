@@ -9,7 +9,7 @@ import { Grid } from "@squonkstack/ui/grid";
 import { StickyHeader } from "@squonkstack/ui/header";
 import { Heading } from "@squonkstack/ui/heading";
 import { HStack } from "@squonkstack/ui/hstack";
-import { DarkModeIcon, GitHubIcon, LightModeIcon } from "@squonkstack/ui/icon";
+import { DarkModeIcon, GitHubIcon, GlobeIcon, LightModeIcon } from "@squonkstack/ui/icon";
 import { IconButton } from "@squonkstack/ui/icon-button";
 import { InteractiveCard } from "@squonkstack/ui/interactive-card";
 import { Link } from "@squonkstack/ui/link";
@@ -22,6 +22,7 @@ import type { ReactNode } from "react";
 import { Brand } from "./components/Brand";
 import { CodeBlock } from "./components/CodeBlock";
 import { MeshDiagram, ModelDiagram } from "./components/Diagrams";
+import { AppleMark, LinuxMark, WindowsMark } from "./components/PlatformMarks";
 import { RelateMark } from "./components/RelateMark";
 import { ThemedArt } from "./components/ThemedArt";
 import { Replay } from "./replay/Replay";
@@ -153,7 +154,17 @@ function Hero() {
         />
       </div>
       <dl className="facts">
-        <div><dt>Runs on</dt><dd>Node 20 or later</dd></div>
+        <div>
+          <dt>Runs on</dt>
+          <dd>
+            <ul className="platforms">
+              <li><AppleMark />macOS</li>
+              <li><LinuxMark />Linux</li>
+              <li><WindowsMark />Windows</li>
+              <li><Link href={APP}><GlobeIcon />Browser</Link></li>
+            </ul>
+          </dd>
+        </div>
         <div><dt>Needs</dt><dd>No account, API key or server</dd></div>
         <div><dt>Built on</dt><dd><Link href="https://relatedb.ai/">Relate</Link>, an embedded graph database</dd></div>
         <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
