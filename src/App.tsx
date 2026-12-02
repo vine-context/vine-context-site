@@ -22,6 +22,7 @@ import type { ReactNode } from "react";
 import { Brand } from "./components/Brand";
 import { CodeBlock } from "./components/CodeBlock";
 import { MeshDiagram, ModelDiagram } from "./components/Diagrams";
+import { ClaudeMark, CodexMark, CopilotMark, McpMark } from "./components/AgentMarks";
 import { AppleMark, LinuxMark, WindowsMark } from "./components/PlatformMarks";
 import { RelateMark } from "./components/RelateMark";
 import { ThemedArt } from "./components/ThemedArt";
@@ -165,7 +166,17 @@ function Hero() {
             </ul>
           </dd>
         </div>
-        <div><dt>Needs</dt><dd>No account, API key or server</dd></div>
+        <div>
+          <dt>Works with</dt>
+          <dd>
+            <ul className="platforms">
+              <li><ClaudeMark />Claude Code</li>
+              <li><CodexMark />Codex</li>
+              <li><CopilotMark />GitHub Copilot</li>
+              <li><Link href={`${DOCS}/GUIDE.md#other-mcp-agents`}><McpMark />MCP</Link></li>
+            </ul>
+          </dd>
+        </div>
         <div><dt>Built on</dt><dd><Link href="https://relatedb.ai/">Relate</Link>, an embedded graph database</dd></div>
         <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
       </dl>
