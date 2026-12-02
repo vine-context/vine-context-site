@@ -72,6 +72,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   color: var(--squonk-colors-text-muted);
 }
 .facts dd { margin: 0; color: var(--squonk-colors-text-primary); }
+.platforms {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: var(--squonk-spacing-xxs) var(--squonk-spacing-sm);
+}
+.platforms li, .platforms a { display: inline-flex; align-items: center; gap: 0.35em; }
+.platforms svg { flex: none; }
 
 /* Code with a copy button */
 .code-block { position: relative; min-width: 0; }
