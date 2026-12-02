@@ -56,6 +56,33 @@ PICTURES = {
         "green glass with bright thin rims, shadows become faint glows. Transparent "
         "background. No text.",
     },
+    # The hero's card for the browser app: the same glass and vines, as one app window.
+    "app": {
+        "size": "1024x1024",
+        "light": "A single translucent rounded glass app window floating in space, seen in a gentle "
+        "isometric three-quarter view, like a tile from a peer-to-peer mesh. The window has a thin "
+        "title bar with three small dots, a narrow column of soft rounded bars down its left "
+        "side (a list of chats), a few soft speech-bubble shapes in the middle, and on its right "
+        "a small graph of round discs (claims) and a few diamond shapes (questions) joined by "
+        "thin lines with small arrowheads. A slender growing vine tendril with a few small "
+        "leaves curls up around one corner of the window and reaches off the edge, as if it "
+        "connects to others. Tiny beads of light travel along the tendril. Centred, compact, "
+        "generous empty space around it, crisp edges, refined product-illustration quality, "
+        "soft studio lighting. Palette for a LIGHT page: deep vine green (#1f7a46) lines and "
+        "discs, fresh leaf green leaves, the diamonds in warm amber, glass of pale frosted mint "
+        "with soft shadows. Absolutely no text, letters, numbers, logos, people, robots, brains "
+        "or circuit boards. Background: a soft, even pale mint (#eef5ee) fading slightly lighter "
+        "towards the centre.",
+        "dark": "Restyle this exact picture for a DARK page. Keep the window, every bar, bubble, "
+        "disc, diamond, line, tendril and leaf in exactly the same position and shape. Change "
+        "only the colours and light: lines, discs and tendrils become luminous mint green "
+        "(#7fd39d) that glows softly, the diamonds stay warm amber and glow, the glass becomes "
+        "dark smoked green glass with bright thin rims, shadows become faint glows. The background "
+        "becomes a deep green-black (#141a15), slightly lighter towards the centre. No text.",
+        # A thumbnail on its own background: the image models that still answer refuse a transparent one.
+        "model": "gpt-image-2",
+        "background": "opaque",
+    },
 }
 
 
@@ -77,21 +104,23 @@ def call(req: urllib.request.Request) -> bytes:
     return base64.b64decode(body["data"][0]["b64_json"])
 
 
-def generate(prompt: str, size: str) -> bytes:
+def generate(prompt: str, size: str, model: str = MODEL, background: str = "transparent") -> bytes:
     data = json.dumps({
-        "model": MODEL, "prompt": prompt, "size": size, "quality": "high",
-        "background": "transparent", "output_format": "png", "n": 1,
+        "model": model, "prompt": prompt, "size": size, "quality": "high",
+        "background": background, "output_format": "png", "n": 1,
     }).encode()
     return call(urllib.request.Request(
         API + "/generations", data=data, headers={"Content-Type": "application/json"}))
 
 
-def edit(image: bytes, prompt: str, size: str) -> bytes:
+def edit(image: bytes, prompt: str, size: str, model: str = MODEL, background: str = "transparent") -> bytes:
     boundary = uuid.uuid4().hex
     fields = {
-        "model": MODEL, "prompt": prompt, "size": size, "quality": "high",
-        "background": "transparent", "output_format": "png", "input_fidelity": "high",
+        "model": model, "prompt": prompt, "size": size, "quality": "high",
+        "background": background, "output_format": "png",
     }
+    if model == MODEL:
+        fields["input_fidelity"] = "high"
     parts = []
     for name, value in fields.items():
         parts.append(
@@ -114,11 +143,11 @@ def main() -> None:
         pic = PICTURES[name]
         light = out / f"{name}-light.png"
         if not light.exists():
-            light.write_bytes(generate(pic["light"], pic["size"]))
+            light.write_bytes(generate(pic["light"], pic["size"], pic.get("model", MODEL), pic.get("background", "transparent")))
             print("made", light)
         dark = out / f"{name}-dark.png"
         if not dark.exists():
-            dark.write_bytes(edit(light.read_bytes(), pic["dark"], pic["size"]))
+            dark.write_bytes(edit(light.read_bytes(), pic["dark"], pic["size"], pic.get("model", MODEL), pic.get("background", "transparent")))
             print("made", dark)
 
 

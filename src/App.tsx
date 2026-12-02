@@ -9,7 +9,7 @@ import { Grid } from "@squonkstack/ui/grid";
 import { StickyHeader } from "@squonkstack/ui/header";
 import { Heading } from "@squonkstack/ui/heading";
 import { HStack } from "@squonkstack/ui/hstack";
-import { DarkModeIcon, GitHubIcon, GlobeIcon, LightModeIcon } from "@squonkstack/ui/icon";
+import { ChevronRightIcon, DarkModeIcon, GitHubIcon, GlobeIcon, LightModeIcon } from "@squonkstack/ui/icon";
 import { IconButton } from "@squonkstack/ui/icon-button";
 import { InteractiveCard } from "@squonkstack/ui/interactive-card";
 import { Link } from "@squonkstack/ui/link";
@@ -102,6 +102,30 @@ function SiteHeader() {
   );
 }
 
+/** The way into the browser app, at the top of the hero: a card with a picture of it, not another button. */
+function AppPlug() {
+  return (
+    <a className="app-plug" href={APP}>
+      <ThemedArt
+        name="app"
+        className="app-plug-art"
+        alt=""
+        width={800}
+        height={520}
+        widths={[400, 800]}
+        sizes="8rem"
+      />
+      <span className="app-plug-text">
+        <span className="app-plug-eyebrow">Browser App</span>
+        <span className="app-plug-title">
+          Try it in the Browser App <ChevronRightIcon className="app-plug-caret" />
+        </span>
+        <span className="app-plug-sub">Nothing to install. Chat with a shared context right in this tab.</span>
+      </span>
+    </a>
+  );
+}
+
 function Hero() {
   return (
     <Section register="large" id="top" className="hero">
@@ -135,7 +159,6 @@ function Hero() {
           </VStack>
           <Cluster gap="sm">
             <Button as="a" href="#start" variant="primary">Get started</Button>
-            <Button as="a" href={APP} variant="secondary">Try it in your browser</Button>
             <Button as="a" href={REPO} variant="secondary">
               <HStack gap="xs" align="center" as="span"><GitHubIcon />Source on GitHub</HStack>
             </Button>
@@ -145,7 +168,9 @@ function Hero() {
             <RelateMark />
           </a>
         </VStack>
-        <ThemedArt
+        <div className="hero-side">
+          <AppPlug />
+          <ThemedArt
           name="hero"
           className="hero-art"
           alt="Five members’ copies of the same small graph of claims and questions, each joined directly to every other by a vine tendril, with no hub."
@@ -153,6 +178,7 @@ function Hero() {
           height={1024}
           sizes="(min-width: 1024px) 640px, 100vw"
         />
+        </div>
       </div>
       <dl className="facts">
         <div>
