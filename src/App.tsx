@@ -166,7 +166,7 @@ function Hero() {
     <Section register="large" id="top" className="hero">
       <div className="hero-grid">
         <VStack gap="lg" className="hero-copy">
-          <VStack gap="md">
+          <VStack gap="md" className="hero-head">
             <Text variant="eyebrow" tone="success">Peer to peer over WebRTC · no server</Text>
             <Heading level={1}>
               A shared context graph of <em>claims</em> and <em>questions</em>, synced peer to peer
@@ -196,12 +196,14 @@ function Hero() {
               first, with no agent at all: <Code>npx vine-context demo</Code>
             </Text>
           </VStack>
-          <Cluster gap="sm">
+          <div className="hero-ctas">
+            <Cluster gap="sm">
             <Button as="a" href="#start" variant="primary">Get started</Button>
             <Button as="a" href={REPO} variant="secondary">
               <HStack gap="xs" align="center" as="span"><GitHubIcon />Source on GitHub</HStack>
             </Button>
           </Cluster>
+          </div>
           <a className="built-on" href="https://relatedb.ai/" aria-label="Built on Relate by Neo4j">
             <span className="built-on-label" aria-hidden="true">Built on</span>
             <RelateMark />
