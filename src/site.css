@@ -54,6 +54,43 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   .hero-art { width: 126%; margin-inline: -6% -20%; align-self: auto; }
 }
 
+/* The demo video. Wide screens: it floats over the lower left of the hero picture, where the art is
+   open. Narrow screens: it sits under the picture, full width. */
+.hero-stage { position: relative; width: 100%; }
+.hero-film { margin: var(--squonk-spacing-sm) 0 0; display: grid; gap: var(--squonk-spacing-xs); }
+.hero-film-frame {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #04140D;
+  border-radius: var(--squonk-borders-radius-lg);
+  border: 1px solid color-mix(in srgb, var(--squonk-colors-primary) 45%, transparent);
+  box-shadow: 0 18px 50px rgba(4, 20, 13, 0.35), 0 0 0 6px color-mix(in srgb, var(--squonk-colors-background-surface) 70%, transparent);
+}
+.hero-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-film-play {
+  /* bottom left, so the poster's logo stays readable */
+  position: absolute; inset: 0; display: grid; place-items: end start; padding: var(--squonk-spacing-sm); border: 0; cursor: pointer;
+  background: linear-gradient(180deg, transparent 55%, rgba(4, 20, 13, 0.55));
+}
+.hero-film-icon {
+  width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #9BE15D;
+  box-shadow: 0 0 0 6px rgba(155, 225, 93, 0.25), 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.hero-film-icon::after {
+  content: ""; display: block; margin: 0.98rem 0 0 1.22rem; width: 0; height: 0;
+  border-style: solid; border-width: 0.65rem 0 0.65rem 1.1rem; border-color: transparent transparent transparent #04140D;
+}
+.hero-film-play:hover .hero-film-icon { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(155, 225, 93, 0.3), 0 10px 30px rgba(0, 0, 0, 0.4); }
+.hero-film-play:focus-visible { outline: 3px solid var(--squonk-colors-primary); outline-offset: -3px; border-radius: var(--squonk-borders-radius-lg); }
+.hero-film figcaption { font-size: 0.85rem; line-height: 1.35; color: var(--squonk-colors-text-secondary); }
+@media (min-width: 1024px) {
+  .hero-film { position: absolute; left: -2%; bottom: -4%; width: 60%; margin: 0; z-index: 1; }
+  .hero-film figcaption {
+    padding: var(--squonk-spacing-xxs) var(--squonk-spacing-xs); border-radius: var(--squonk-borders-radius-md);
+    background: color-mix(in srgb, var(--squonk-colors-background-surface) 82%, transparent); backdrop-filter: blur(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .hero-film-icon { transition: none; } .hero-film-play:hover .hero-film-icon { transform: none; } }
+
 /* The browser app's card, top right of the hero: a picture of the app and a line to it, not a button. */
 .app-plug {
   position: relative; z-index: 1;
