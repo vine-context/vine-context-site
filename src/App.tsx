@@ -33,6 +33,7 @@ const REPO = "https://github.com/vine-context/vine-context";
 const DOCS = `${REPO}/blob/main/docs`;
 const APP = "https://app.vine-context.org/";
 const INSTALL = "curl -fsSL https://github.com/vine-context/vine-context/releases/latest/download/install.sh | sh";
+const INSTALL_PS1 = "irm https://github.com/vine-context/vine-context/releases/latest/download/install.ps1 | iex";
 
 const NAV = [
   ["#what", "What it is"],
@@ -148,11 +149,15 @@ function Hero() {
               <CodeBlock wrap label="Copy the install command">{INSTALL}</CodeBlock>
             </VStack>
             <VStack gap="xs">
-              <Text className="install-label">Windows, or anywhere with Node 20 or later</Text>
+              <Text className="install-label">Windows, in PowerShell</Text>
+              <CodeBlock wrap label="Copy the PowerShell install command">{INSTALL_PS1}</CodeBlock>
+            </VStack>
+            <VStack gap="xs">
+              <Text className="install-label">Anywhere with Node 20 or later</Text>
               <CodeBlock label="Copy the npx command">npx vine-context setup</CodeBlock>
             </VStack>
             <Text tone="muted">
-              Both run the same setup: it prepares your machine and adds the plugin to Claude Code and Codex. The
+              All three run the same setup: it prepares your machine and adds the plugin to Claude Code and Codex. The
               installer brings its own Node. Any other agent that can start a local MCP server works too. Or look
               first, with no agent at all: <Code>npx vine-context demo</Code>
             </Text>
@@ -486,11 +491,16 @@ function Start() {
             </Text>
             <CodeBlock wrap>{INSTALL}</CodeBlock>
             <Text tone="secondary">
-              On Windows, or anywhere with Node 20 or later:
+              On Windows, the same in PowerShell. It puts vine in your user folder and on your PATH, with no
+              administrator rights:
+            </Text>
+            <CodeBlock wrap>{INSTALL_PS1}</CodeBlock>
+            <Text tone="secondary">
+              Anywhere with Node 20 or later:
             </Text>
             <CodeBlock>npx vine-context setup</CodeBlock>
             <Text tone="secondary">
-              Both run the same setup. It installs the <Code>vine</Code> command, adds the plugin to Claude Code and Codex if it finds
+              All three run the same setup. It installs the <Code>vine</Code> command, adds the plugin to Claude Code and Codex if it finds
               them, confirms the name others will see, checks your machine and network, sets up a TURN relay
               only if the network needs one, and on macOS offers to keep your contexts syncing after a restart.
               It prints every command before it runs it. Run it again at any time: it only fixes what is missing
@@ -524,6 +534,24 @@ function Start() {
                     <CodeBlock label="Copy the commands">{"npm install -g vine-context\nclaude plugin marketplace add vine-context/vine-context\nclaude plugin install vine-context@vine-context\nvine doctor"}</CodeBlock>
                     <Text tone="secondary">
                       Codex and other agents are covered in <Link href={`${DOCS}/GUIDE.md#install-by-hand`}>the guide</Link>.
+                    </Text>
+                  </VStack>
+                ),
+              }, {
+                value: "no-pipe",
+                title: "Install without piping a script",
+                content: (
+                  <VStack gap="sm">
+                    <Text tone="secondary">Download the installer, read it, then run your copy. On macOS or Linux:</Text>
+                    <CodeBlock label="Copy the commands">{"curl -fsSLO https://github.com/vine-context/vine-context/releases/latest/download/install.sh\nless install.sh\nsh install.sh"}</CodeBlock>
+                    <Text tone="secondary">On Windows, in PowerShell:</Text>
+                    <CodeBlock wrap label="Copy the commands">{"Invoke-WebRequest -UseBasicParsing https://github.com/vine-context/vine-context/releases/latest/download/install.ps1 -OutFile install.ps1\nnotepad install.ps1\npowershell -ExecutionPolicy Bypass -File .\\install.ps1"}</CodeBlock>
+                    <Text tone="secondary">
+                      Or skip the installer. Each <Link href={`${REPO}/releases/latest`}>release</Link> has one
+                      download per platform, holding vine, its dependencies and its own Node, with a checksum beside
+                      it: check it, unpack it, put its <Code>bin</Code> folder on your PATH and
+                      run <Code>vine setup</Code>. <Link href={`${DOCS}/GUIDE.md#without-piping-a-script`}>The guide</Link> has
+                      the commands for each platform.
                     </Text>
                   </VStack>
                 ),
