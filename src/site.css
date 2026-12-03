@@ -47,12 +47,58 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .relate-mark { height: 1.75rem; width: auto; flex: none; color: #014063; }
 :root[data-theme="dark"] .relate-mark { color: #fff; }
 .hero-side { min-width: 0; display: flex; flex-direction: column; align-items: flex-end; gap: var(--squonk-spacing-sm); }
-/* In one column the picture and the app card come before the copy. */
-@media (max-width: 1023px) { .hero-side { order: -1; align-items: stretch; } }
 @media (min-width: 1024px) {
   .hero-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--squonk-spacing-md); }
   .hero-art { width: 126%; margin-inline: -6% -20%; align-self: auto; }
 }
+
+/* The demo video. Wide screens: under the hero picture, tucked into the picture's empty lower margin
+   so it covers none of the art. Narrow screens: see the one-column hero order below. */
+.hero-stage { position: relative; width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.hero-film { margin: 0; width: 100%; display: grid; gap: var(--squonk-spacing-xs); position: relative; z-index: 1; }
+.hero-film-frame {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #04140D;
+  border-radius: var(--squonk-borders-radius-lg);
+  border: 1px solid color-mix(in srgb, var(--squonk-colors-primary) 45%, transparent);
+  box-shadow: 0 18px 50px rgba(4, 20, 13, 0.3);
+}
+.hero-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-film-play {
+  /* bottom left, so the poster's logo stays readable */
+  position: absolute; inset: 0; display: grid; place-items: end start; padding: var(--squonk-spacing-sm); border: 0; cursor: pointer;
+  background: linear-gradient(180deg, transparent 55%, rgba(4, 20, 13, 0.55));
+}
+.hero-film-icon {
+  width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #9BE15D;
+  box-shadow: 0 0 0 6px rgba(155, 225, 93, 0.25), 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.hero-film-icon::after {
+  content: ""; display: block; margin: 0.98rem 0 0 1.22rem; width: 0; height: 0;
+  border-style: solid; border-width: 0.65rem 0 0.65rem 1.1rem; border-color: transparent transparent transparent #04140D;
+}
+.hero-film-play:hover .hero-film-icon { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(155, 225, 93, 0.3), 0 10px 30px rgba(0, 0, 0, 0.4); }
+.hero-film-play:focus-visible { outline: 3px solid var(--squonk-colors-primary); outline-offset: -3px; border-radius: var(--squonk-borders-radius-lg); }
+.hero-film figcaption { font-size: 0.85rem; line-height: 1.35; color: var(--squonk-colors-text-secondary); }
+@media (min-width: 1024px) {
+  .hero-film { width: 74%; margin-top: -9%; margin-inline-start: 4%; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-film-icon { transition: none; } .hero-film-play:hover .hero-film-icon { transform: none; } }
+
+/* One column: the headline first, then the video, the browser app and the install commands. The
+   copy, side and picture wrappers step aside (display: contents) so their parts can be ordered. */
+@media (max-width: 1023px) {
+  .hero-grid { gap: var(--squonk-spacing-lg); }
+  .hero-copy, .hero-side, .hero-stage { display: contents; }
+  .hero-head { order: 1; }
+  .hero-film { order: 2; }
+  .app-plug { order: 3; max-width: none; }
+  .hero-install { order: 4; }
+  .hero-ctas { order: 5; }
+  .built-on { order: 6; }
+  .hero-art { order: 7; width: min(100%, 520px); justify-self: center; }
+}
+@media (max-width: 639px) { .hero-art { display: none; } }
 
 /* The browser app's card, top right of the hero: a picture of the app and a line to it, not a button. */
 .app-plug {

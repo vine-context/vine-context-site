@@ -18,7 +18,7 @@ import { SectionHeading } from "@squonkstack/ui/section-heading";
 import { Split } from "@squonkstack/ui/split";
 import { Text } from "@squonkstack/ui/text";
 import { VStack } from "@squonkstack/ui/vstack";
-import type { ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Brand } from "./components/Brand";
 import { CodeBlock } from "./components/CodeBlock";
 import { MeshDiagram, ModelDiagram } from "./components/Diagrams";
@@ -34,6 +34,9 @@ const DOCS = `${REPO}/blob/main/docs`;
 const APP = "https://app.vine-context.org/";
 const INSTALL = "curl -fsSL https://github.com/vine-context/vine-context/releases/latest/download/install.sh | sh";
 const INSTALL_PS1 = "irm https://github.com/vine-context/vine-context/releases/latest/download/install.ps1 | iex";
+
+const FILM = "/video/vine-context-demo.mp4";
+const FILM_POSTER = "/video/vine-context-demo.jpg";
 
 const NAV = [
   ["#what", "What it is"],
@@ -127,12 +130,43 @@ function AppPlug() {
   );
 }
 
+// The two-minute demo video, floating over the hero picture. It loads nothing
+// but its poster until someone presses play.
+function HeroFilm() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+  return (
+    <figure className="hero-film" id="video">
+      <div className="hero-film-frame">
+        <video
+          ref={ref}
+          src={FILM}
+          poster={FILM_POSTER}
+          preload="none"
+          playsInline
+          controls={started}
+          onPlay={() => setStarted(true)}
+          aria-label="Vine Context in two minutes: a demo video with voiceover"
+        />
+        {!started && (
+          <button type="button" className="hero-film-play" onClick={() => void ref.current?.play()} aria-label="Play the two-minute demo video">
+            <span className="hero-film-icon" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      <figcaption>
+        <span className="app-plug-eyebrow">Video · 2 min</span> Vine Context in two minutes, with Claude Code, Codex and Neo4j Browser
+      </figcaption>
+    </figure>
+  );
+}
+
 function Hero() {
   return (
     <Section register="large" id="top" className="hero">
       <div className="hero-grid">
         <VStack gap="lg" className="hero-copy">
-          <VStack gap="md">
+          <VStack gap="md" className="hero-head">
             <Text variant="eyebrow" tone="success">Peer to peer over WebRTC · no server</Text>
             <Heading level={1}>
               A shared context graph of <em>claims</em> and <em>questions</em>, synced peer to peer
@@ -162,12 +196,14 @@ function Hero() {
               first, with no agent at all: <Code>npx vine-context demo</Code>
             </Text>
           </VStack>
-          <Cluster gap="sm">
+          <div className="hero-ctas">
+            <Cluster gap="sm">
             <Button as="a" href="#start" variant="primary">Get started</Button>
             <Button as="a" href={REPO} variant="secondary">
               <HStack gap="xs" align="center" as="span"><GitHubIcon />Source on GitHub</HStack>
             </Button>
           </Cluster>
+          </div>
           <a className="built-on" href="https://relatedb.ai/" aria-label="Built on Relate by Neo4j">
             <span className="built-on-label" aria-hidden="true">Built on</span>
             <RelateMark />
@@ -175,14 +211,17 @@ function Hero() {
         </VStack>
         <div className="hero-side">
           <AppPlug />
-          <ThemedArt
-          name="hero"
-          className="hero-art"
-          alt="Five members’ copies of the same small graph of claims and questions, each joined directly to every other by a vine tendril, with no hub."
-          width={1536}
-          height={1024}
-          sizes="(min-width: 1024px) 640px, 100vw"
-        />
+          <div className="hero-stage">
+            <ThemedArt
+              name="hero"
+              className="hero-art"
+              alt="Five members’ copies of the same small graph of claims and questions, each joined directly to every other by a vine tendril, with no hub."
+              width={1536}
+              height={1024}
+              sizes="(min-width: 1024px) 640px, 100vw"
+            />
+            <HeroFilm />
+          </div>
         </div>
       </div>
       <dl className="facts">
