@@ -107,7 +107,10 @@ export function VineTheme({ children }: { children: ReactNode }) {
           primaryGradientAngle: 135,
           neutralTint: 0.15,
           softToneStrength: 0.14,
-          borderRadiusPx: 14,
+          // Corners: 16px on a card, 8px on a button or a field, 4px on a tag. No pill-shaped controls.
+          borderRadiusPx: 8,
+          controlRadiusPx: 8,
+          pillControls: false,
           indicatorStyle: "underline",
         }}
         roleBindings={{

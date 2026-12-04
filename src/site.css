@@ -13,7 +13,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   position: absolute; left: var(--squonk-spacing-md); top: -4rem; z-index: 100;
   padding: var(--squonk-spacing-xs) var(--squonk-spacing-md);
   background: var(--squonk-colors-background-surface); color: var(--squonk-colors-text-primary);
-  border-radius: var(--squonk-borders-radius-md);
+  border-radius: var(--squonk-roles-radius-control);
 }
 .skip:focus { top: var(--squonk-spacing-sm); }
 
@@ -104,7 +104,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 .app-plug {
   position: relative; z-index: 1;
   display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: var(--squonk-spacing-sm);
-  max-width: 27rem; padding: var(--squonk-spacing-xs); padding-inline-end: var(--squonk-spacing-md);
+  max-width: 27rem; padding: 0.75rem var(--squonk-spacing-md) 0.75rem var(--squonk-spacing-sm);
   color: inherit; text-decoration: none;
   border: 1px solid var(--squonk-roles-color-divider);
   border-radius: var(--squonk-borders-radius-lg);
@@ -114,7 +114,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 }
 .app-plug:hover { border-color: var(--squonk-colors-primary); box-shadow: 0 6px 24px color-mix(in srgb, var(--squonk-colors-primary) 18%, transparent); transform: translateY(-1px); }
 .app-plug:focus-visible { outline: 2px solid var(--squonk-colors-primary); outline-offset: 2px; }
-.app-plug-art { border-radius: var(--squonk-borders-radius-md); overflow: hidden; }
+.app-plug-art { border-radius: var(--squonk-borders-radius-base); overflow: hidden; }
 .app-plug-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .app-plug-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--squonk-colors-primary); }
 .app-plug-title { display: inline-flex; align-items: center; gap: 0.25em; font-family: var(--squonk-typography-fonts-heading); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
@@ -174,7 +174,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   padding: var(--squonk-spacing-xs) var(--squonk-spacing-md);
   border-inline-start: 3px solid var(--squonk-colors-primary);
   background: var(--squonk-colors-background-subtle);
-  border-radius: 0 var(--squonk-borders-radius-md) var(--squonk-borders-radius-md) 0;
+  border-radius: 0 var(--squonk-borders-radius-base) var(--squonk-borders-radius-base) 0;
   font-style: italic; color: var(--squonk-colors-text-primary);
 }
 .asks li::before { content: "“"; }
