@@ -155,7 +155,7 @@ function HeroFilm() {
         )}
       </div>
       <figcaption>
-        <span className="app-plug-eyebrow">Video · 2 min</span> Vine Context in two minutes, with Claude Code, Codex and Neo4j Browser
+        <span className="app-plug-eyebrow">Video · 2 min</span> Vine Context in two minutes, with Claude Code, Codex and Relate
       </figcaption>
     </figure>
   );
