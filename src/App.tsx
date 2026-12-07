@@ -420,7 +420,7 @@ function Relate() {
           align="start"
           eyebrow="The graph database"
           headline="How it uses Relate"
-          sub={<>Each context is one <Link href="https://relatedb.ai/">Relate</Link> directory store, embedded in a Node process. Nothing is deployed, and there is no database server to run.</>}
+          sub={<>Each context is one <Link href="https://relatedb.ai/">Relate</Link> directory store, embedded in a Node process. In the browser app, the same model runs on Relate’s WebAssembly build. Nothing is deployed, and there is no database server to run.</>}
         />
         <Grid columns={{ mobile: 1, desktop: 2 }} gap="lg">
           <VStack gap="md">
@@ -683,7 +683,7 @@ function DataAndLimits() {
             store, so <Link href="https://relatedb.ai/docs/get-started/install/">Relate’s own CLI</Link> opens it.
             Work on a copy, because Relate rewrites a store’s files when it opens one. This makes the copy:
           </Text>
-          <CodeBlock label="Copy the commands">{'npx vine-context example /tmp/vine-entry\nrelate -d /tmp/vine-entry --mode table \\\n  "MATCH (a:Claim)-[:CONTRADICTS]->(b:Claim)\n   RETURN a.recorded_by, a.text, b.recorded_by, b.text"'}</CodeBlock>
+          <CodeBlock label="Copy the commands">{'# one-time: the Relate CLI (macOS/Linux)\ncurl -sSfL https://relatedb.ai/install.sh | bash\n\nnpx vine-context example /tmp/vine-entry\nrelate -d /tmp/vine-entry --mode table \\\n  "MATCH (a:Claim)-[:CONTRADICTS]->(b:Claim)\n   RETURN a.recorded_by, a.text, b.recorded_by, b.text"'}</CodeBlock>
           <Text tone="secondary">
             More queries, including what the team believed before it changed its mind, are in{" "}
             <Link href={`${DOCS}/RELATE.md#explore-the-example-store`}>docs/RELATE.md</Link>.
