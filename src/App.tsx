@@ -725,6 +725,14 @@ function Reading() {
             </InteractiveCard>
           ))}
         </Grid>
+        <VStack gap="xs" id="glossary">
+          <Heading level={4} as="h3">Terms used on this page</Heading>
+          <Text tone="secondary"><strong>MCP</strong> (Model Context Protocol): how agents call local tools.</Text>
+          <Text tone="secondary"><strong>Nostr relays</strong>: public servers that pass sealed handshakes only.</Text>
+          <Text tone="secondary"><strong>STUN</strong>: asks a public server for your public address.</Text>
+          <Text tone="secondary"><strong>ICE</strong>: how two machines try each possible route to each other and pick one that works.</Text>
+          <Text tone="secondary"><strong>TURN</strong>: a relay server used when a direct connection is impossible.</Text>
+        </VStack>
       </VStack>
     </Section>
   );

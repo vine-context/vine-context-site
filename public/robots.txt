@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vine-context.org/sitemap.xml
