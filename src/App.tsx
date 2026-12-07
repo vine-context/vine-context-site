@@ -22,6 +22,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Brand } from "./components/Brand";
 import { CodeBlock } from "./components/CodeBlock";
 import { MeshDiagram, ModelDiagram } from "./components/Diagrams";
+import { NpmMark } from "./components/NpmMark";
 import { ClaudeMark, CodexMark, CopilotMark, McpMark } from "./components/AgentMarks";
 import { AppleMark, LinuxMark, WindowsMark } from "./components/PlatformMarks";
 import { RelateMark } from "./components/RelateMark";
@@ -32,6 +33,7 @@ import { useMode } from "./theme";
 const REPO = "https://github.com/vine-context/vine-context";
 const DOCS = `${REPO}/blob/main/docs`;
 const APP = "https://app.vine-context.org/";
+const NPM = "https://www.npmjs.com/package/vine-context";
 const INSTALL = "curl -fsSL https://github.com/vine-context/vine-context/releases/latest/download/install.sh | sh";
 const INSTALL_PS1 = "irm https://github.com/vine-context/vine-context/releases/latest/download/install.ps1 | iex";
 
@@ -44,6 +46,7 @@ const NAV = [
   ["#sync", "Peer to peer"],
   ["#relate", "Relate"],
   ["#start", "Get started"],
+  ["#roadmap", "Roadmap"],
 ] as const;
 
 /** A titled block of text inside a card. */
@@ -91,6 +94,9 @@ function SiteHeader() {
           <HStack gap="xxs" align="center">
             <Button as="a" href={REPO} variant="ghost" aria-label="Source on GitHub" className="icon-link">
               <GitHubIcon size="control" />
+            </Button>
+            <Button as="a" href={NPM} variant="ghost" aria-label="vine-context on npm" className="icon-link">
+              <NpmMark />
             </Button>
             <IconButton
               variant="ghost"
@@ -730,6 +736,77 @@ function Reading() {
   );
 }
 
+const SHAPE_SKETCH = `name: project-tracker
+title: Project tracker
+description: >-
+  The work a team has on, who owns each piece and what blocks it.
+
+nodes:
+  Task:
+    description: >-
+      One piece of work with an owner and a status. Update it as the
+      work moves; don't add a second task for the same work.
+    properties:
+      title:  { type: string, required: true }
+      status: { type: string, description: todo, doing or done }
+      owner:  { type: string, description: Who is doing it }
+
+relationships:
+  BLOCKS:
+    description: The first task has to finish before the second can start.
+    from: [Task]
+    to: [Task]
+
+permissions:
+  Task:   { create: edit, update: edit, delete: admin }
+  BLOCKS: { create: edit, delete: edit }`;
+
+function Roadmap() {
+  return (
+    <Section id="roadmap">
+      <VStack gap="xl">
+        <SectionHeading
+          align="start"
+          eyebrow="Roadmap"
+          headline="Custom graph shapes"
+          sub="Today every context has one shape, Claims and Questions. The plan is to let a group describe its own shape in a configuration file and share it the same way: peer to peer, signed, a full copy for every member. This is planned work and is not in a release yet."
+        />
+        <Grid columns={{ mobile: 1, tablet: 2 }} gap="md">
+          <Point title="Your own nodes and relationships">
+            A shape names the kinds of thing a context holds, such as tasks, decisions, risks or customers,
+            and how they link. Claims and Questions is already defined this way, in a small folder of
+            configuration. A group will be able to bring its own.
+          </Point>
+          <Point title="Meaning in plain language">
+            Every node, property and relationship carries a description in ordinary words. Agents read it
+            to know what belongs where and what a link means, so a new shape needs no code and no
+            training.
+          </Point>
+          <Point title="Roles and permissions in configuration">
+            The same file says what each role may do, such as admin, edit and read, for each kind of node
+            and relationship. Every member’s copy checks each signed change against it, so the rules hold
+            with no server to enforce them.
+          </Point>
+          <Point title="Changed in place, not built up">
+            Claims and Questions only grows: nothing is edited, and a newer claim replaces an older one.
+            A custom shape holds records that are updated where they are, such as a task’s status or its
+            owner. Each update is still a signed change that syncs to everyone.
+          </Point>
+        </Grid>
+        <VStack gap="sm">
+          <Heading level={3}>What a shape could look like</Heading>
+          <Text tone="secondary">
+            A sketch of the idea, not a final format. It follows the file that defines Claims and Questions
+            today (<Link href={`${REPO}/blob/main/models/temporal-claims/model.yaml`}>model.yaml</Link>),
+            with permissions added.
+          </Text>
+          <CodeBlock label="Copy the sketch">{SHAPE_SKETCH}</CodeBlock>
+        </VStack>
+      </VStack>
+    </Section>
+  );
+}
+
 function SiteFooter() {
   return (
     <Footer tone="page">
@@ -774,6 +851,7 @@ export function App() {
         <Start />
         <DataAndLimits />
         <Reading />
+        <Roadmap />
       </main>
       <SiteFooter />
     </>
