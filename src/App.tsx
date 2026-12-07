@@ -80,7 +80,7 @@ function SiteHeader() {
     <StickyHeader>
       <Container maxWidth="1180px">
       <Split align="center" gap="md">
-        <a href="#top" className="brand-link" aria-label="Vine Context: back to the top">
+        <a href="#top" className="brand-link" aria-label="Vine Context – P2P synced: back to the top">
           <Brand />
         </a>
         <HStack gap="md" align="center">
