@@ -293,8 +293,8 @@ function What() {
             <li><Point title="3. Use it">Every agent reads and writes its own copy. Whenever two machines are online together, they swap what each is missing.</Point></li>
           </Grid>
           <Text tone="secondary">
-            <strong>Who it is for:</strong> a small group, up to about twenty people, working on the same thing with
-            their own AI agents: an incident, a research question, a design decision, a project.
+            <strong>Who it is for:</strong> a group working on the same thing, each with their own AI agent: an
+            incident, a research question, a design decision, a project. Contexts of up to 51 members have been tested.
           </Text>
         </VStack>
       </VStack>
@@ -496,7 +496,8 @@ function Relate() {
             </Point>
             <Point title="The search indexes are in the library">
               Relate has a vector index and a full-text index of its own, so hybrid search runs on the
-              member’s machine, with no search service.
+              member’s machine, with no search service. A small reranking model then reorders the top results, on
+              the same machine.
             </Point>
             <Point title="Where a Neo4j server would fit better">
               When many processes must write to one store, or the data outgrows one machine’s memory. A
@@ -665,11 +666,11 @@ function Start() {
 }
 
 const LIMITS = [
-  ["Search runs a small model on your CPU", "It matches meaning, offline, with a sentence model that installs with vine. Where its package isn’t available or doesn’t run, search matches words and word fragments instead, and vine doctor says which is in use."],
+  ["Search runs a small model on your CPU", "It matches meaning, offline, with a sentence model that installs with vine. Where its package isn’t available or doesn’t run, search matches words and word fragments instead, and vine doctor says which is in use. Since 0.4.0, a second small model reranks the top twenty results so the claim that answers the question comes first more often; VINE_RERANK=off turns it off."],
   ["Strict networks need a TURN server, on your own account", "Vine ships no shared server or key. Setup creates one on your own Cloudflare account in a few steps, or you can use one you run. Replication has been tested between processes on one machine and over real public relays."],
   ["Removing someone cannot recall the copy they already have", "They stop receiving new changes; what they hold stays with them."],
   ["Clocks are assumed correct", "Changes are ordered by the time their author’s machine recorded, so a machine with a wrong clock puts its claims in the wrong place in the history."],
-  ["Made for small groups", "Up to about twenty members, and about a hundred thousand changes in a context. A new member downloads the whole log."],
+  ["A new member downloads the whole log", "Contexts of 10 to 51 members have been tested, with every write reaching every copy. Joining a context of 1,000 claims took about 18 seconds, and joining one of 2,000 hit the 30-second join timeout."],
   ["Desktop only, for now", "Phones, and assistants that only reach remote MCP servers, cannot connect yet."],
 ] as const;
 
