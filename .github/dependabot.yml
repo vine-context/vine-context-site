@@ -1,0 +1,25 @@
+# Dependabot version updates for vine-context.org. Security alerts and
+# security update PRs are switched on in the repo settings.
+version: 2
+updates:
+  # The site's React/Vite dependencies: package.json / package-lock.json.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      # Minor and patch bumps in one PR; majors come one by one.
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  # Actions used by the pages workflow.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
