@@ -173,6 +173,9 @@ function Hero() {
       <div className="hero-grid">
         <VStack gap="lg" className="hero-copy">
           <VStack gap="md" className="hero-head">
+            <a className="award" href="https://devpost.com/software/vine-context">
+              <span aria-hidden="true">🏆</span> 1st place, Relate by Neo4j Hackathon 2026 · out of 762 entries
+            </a>
             <Text variant="eyebrow" tone="success">Peer to peer over WebRTC · no server</Text>
             <Heading level={1}>
               A shared context graph of <em>claims</em> and <em>questions</em>, synced peer to peer
@@ -714,7 +717,7 @@ const READING = [
   ["RELATE.md", "Relate", "The graph model, each Relate feature and where it is used, and queries to try"],
   ["HOW-IT-WORKS.md", "How it works", "Hosts, signed changes, the mesh, join codes, files on disk, limits"],
   ["REPLICATION.md", "Replication", "The replication design and the decisions behind it"],
-  ["HACKATHON.md", "Relate hackathon", "Built for the Relate by Neo4j Hackathon: what it offers, what is new, the tools used"],
+  ["HACKATHON.md", "Relate hackathon", "Built for the Relate by Neo4j Hackathon, where it took 1st place: what it offers, what is new, the tools used"],
 ] as const;
 
 function Reading() {
@@ -833,7 +836,8 @@ function SiteFooter() {
           <Link href="https://github.com/modelcontextprotocol/ext-apps">MCP Apps</Link>,{" "}
           <Link href="https://github.com/murat-dogan/node-datachannel">node-datachannel</Link> for WebRTC and{" "}
           <Link href="https://github.com/nbd-wtf/nostr-tools">nostr-tools</Link> for signing. Built for the{" "}
-          <Link href="https://relate.devpost.com/">Relate by Neo4j Hackathon</Link>, with the help of AI coding assistants.
+          <Link href="https://relate.devpost.com/">Relate by Neo4j Hackathon</Link>, where it took{" "}
+          <Link href="https://devpost.com/software/vine-context">1st place</Link> out of 762 entries, with the help of AI coding assistants.
         </Text>
         <Text tone="muted">
           Apache-2.0. Relate is a Neo4j Labs project, also under Apache-2.0. This project is not affiliated with
