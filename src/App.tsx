@@ -174,7 +174,7 @@ function Hero() {
         <VStack gap="lg" className="hero-copy">
           <VStack gap="md" className="hero-head">
             <a className="award" href="https://devpost.com/software/vine-context">
-              <span aria-hidden="true">🏆</span> 1st place, Relate by Neo4j Hackathon 2026 · out of 762 entries
+              <span aria-hidden="true">🏆</span> 1st place, Relate by Neo4j Hackathon 2026
             </a>
             <Text variant="eyebrow" tone="success">Peer to peer over WebRTC · no server</Text>
             <Heading level={1}>
