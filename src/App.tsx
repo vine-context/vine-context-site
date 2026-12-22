@@ -39,6 +39,7 @@ const INSTALL_PS1 = "irm https://github.com/vine-context/vine-context/releases/l
 
 const FILM = "/video/vine-context-demo.mp4";
 const FILM_POSTER = "/video/vine-context-demo.jpg";
+const FILM_CAPTIONS = "/video/vine-context-demo.vtt";
 
 const NAV = [
   ["#what", "What it is"],
@@ -153,7 +154,9 @@ function HeroFilm() {
           controls={started}
           onPlay={() => setStarted(true)}
           aria-label="Vine Context in two minutes: a demo video with voiceover"
-        />
+        >
+          <track kind="captions" src={FILM_CAPTIONS} srcLang="en" label="English" />
+        </video>
         {!started && (
           <button type="button" className="hero-film-play" onClick={() => void ref.current?.play()} aria-label="Play the two-minute demo video">
             <span className="hero-film-icon" aria-hidden="true" />
