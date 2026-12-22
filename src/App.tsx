@@ -137,11 +137,18 @@ function AppPlug() {
   );
 }
 
+/** Counts an event in the site's self-hosted Umami (no cookies), when its script has loaded. */
+function count(event: string) {
+  (window as { umami?: { track(event: string): void } }).umami?.track(event);
+}
+
 // The two-minute demo video, floating over the hero picture. It loads nothing
-// but its poster until someone presses play.
+// but its poster until someone presses play. Umami counts the first play and a
+// watch to the end.
 function HeroFilm() {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
+  const counted = useRef(false);
   return (
     <figure className="hero-film" id="video">
       <div className="hero-film-frame">
@@ -152,7 +159,12 @@ function HeroFilm() {
           preload="none"
           playsInline
           controls={started}
-          onPlay={() => setStarted(true)}
+          onPlay={() => {
+            if (!counted.current) count("demo-video-play");
+            counted.current = true;
+            setStarted(true);
+          }}
+          onEnded={() => count("demo-video-finished")}
           aria-label="Vine Context in two minutes: a demo video with voiceover"
         >
           <track kind="captions" src={FILM_CAPTIONS} srcLang="en" label="English" />
