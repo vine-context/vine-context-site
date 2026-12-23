@@ -8,7 +8,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 4317"
   },
   "dependencies": {
-    "@squonkstack/ui": "^2.3.0",
+    "@squonkstack/ui": "^2.5.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
