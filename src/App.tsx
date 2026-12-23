@@ -4,12 +4,13 @@ import { Card } from "@squonkstack/ui/card";
 import { Cluster } from "@squonkstack/ui/cluster";
 import { Code } from "@squonkstack/ui/code";
 import { Container } from "@squonkstack/ui/container";
+import { Drawer } from "@squonkstack/ui/drawer";
 import { Footer } from "@squonkstack/ui/footer";
 import { Grid } from "@squonkstack/ui/grid";
 import { StickyHeader } from "@squonkstack/ui/header";
 import { Heading } from "@squonkstack/ui/heading";
 import { HStack } from "@squonkstack/ui/hstack";
-import { ChevronRightIcon, DarkModeIcon, GitHubIcon, GlobeIcon, LightModeIcon } from "@squonkstack/ui/icon";
+import { ChevronRightIcon, DarkModeIcon, GitHubIcon, GlobeIcon, LightModeIcon, MenuIcon } from "@squonkstack/ui/icon";
 import { IconButton } from "@squonkstack/ui/icon-button";
 import { InteractiveCard } from "@squonkstack/ui/interactive-card";
 import { Link } from "@squonkstack/ui/link";
@@ -18,7 +19,7 @@ import { SectionHeading } from "@squonkstack/ui/section-heading";
 import { Split } from "@squonkstack/ui/split";
 import { Text } from "@squonkstack/ui/text";
 import { VStack } from "@squonkstack/ui/vstack";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Brand } from "./components/Brand";
 import { CodeBlock } from "./components/CodeBlock";
 import { MeshDiagram, ModelDiagram } from "./components/Diagrams";
@@ -50,6 +51,18 @@ const NAV = [
   ["#roadmap", "Roadmap"],
 ] as const;
 
+/** Every section, in page order, for the menu that stands in for NAV on narrow screens. */
+const CONTENTS = [
+  ["#what", "What it is"],
+  ["#example", "Example"],
+  ["#sync", "Peer to peer"],
+  ["#relate", "Relate"],
+  ["#start", "Get started"],
+  ["#data", "Where the data lives"],
+  ["#more", "Further reading"],
+  ["#roadmap", "Roadmap"],
+] as const;
+
 /** A titled block of text inside a card. */
 function Point({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -75,6 +88,52 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   );
 }
 
+/**
+ * The contents on a phone or tablet, where the header has no room for its links.
+ * The page can't scroll while the drawer is open, so the jump waits until it has closed.
+ */
+function PageMenu() {
+  const [open, setOpen] = useState(false);
+  const goTo = useRef<string>(undefined);
+  useEffect(() => {
+    if (open || !goTo.current) return;
+    const href = goTo.current;
+    goTo.current = undefined;
+    const wait = setTimeout(() => {
+      history.pushState(null, "", href);
+      document.querySelector(href)?.scrollIntoView();
+    }, 300);
+    return () => clearTimeout(wait);
+  }, [open]);
+  return (
+    <div className="page-menu">
+      <IconButton variant="ghost" icon={<MenuIcon />} label="On this page" aria-haspopup="dialog" onClick={() => setOpen(true)} />
+      <Drawer open={open} onClose={() => setOpen(false)} title="On this page" size="sm">
+        <nav aria-label="On this page">
+          <ul className="plain-list">
+            {CONTENTS.map(([href, label]) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  variant="subtle"
+                  className="page-menu-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goTo.current = href;
+                    setOpen(false);
+                  }}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Drawer>
+    </div>
+  );
+}
+
 function SiteHeader() {
   const { mode, toggle } = useMode();
   return (
@@ -96,7 +155,7 @@ function SiteHeader() {
             <Button as="a" href={REPO} variant="ghost" aria-label="Source on GitHub" className="icon-link">
               <GitHubIcon size="control" />
             </Button>
-            <Button as="a" href={NPM} variant="ghost" aria-label="vine-context on npm" className="icon-link">
+            <Button as="a" href={NPM} variant="ghost" aria-label="vine-context on npm" className="icon-link icon-link-npm">
               <NpmMark />
             </Button>
             <IconButton
@@ -105,6 +164,7 @@ function SiteHeader() {
               label={mode === "dark" ? "Switch to the light theme" : "Switch to the dark theme"}
               onClick={toggle}
             />
+            <PageMenu />
           </HStack>
         </HStack>
       </Split>
