@@ -8,16 +8,16 @@
     "preview": "vite preview --host 127.0.0.1 --port 4317"
   },
   "dependencies": {
-    "@squonkstack/ui": "^2.5.0",
+    "@squonkstack/ui": "^2.6.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "sharp": "^0.35.6",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   }
 }
